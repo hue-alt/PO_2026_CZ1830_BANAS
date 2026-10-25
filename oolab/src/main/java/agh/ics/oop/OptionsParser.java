@@ -1,17 +1,9 @@
 package agh.ics.oop;
-
-
 import agh.ics.oop.model.MoveDirection;
-
+import java.util.Arrays;
 public class OptionsParser {
-   static MoveDirection[] dirParser(String[] args) {
-      int size = 0;
-      for(int i = 0; i < args.length; i++){
-         if(args[i].equals("f") || args[i].equals("b") || args[i].equals("l") || args[i].equals("r")){
-            size++;
-         }
-      }
-      MoveDirection[] movedirections = new MoveDirection[size];
+   public static MoveDirection[] dirParser(String[] args) {
+      MoveDirection[] movedirections = new MoveDirection[args.length];
       int index = 0;
       for(int i = 0; i < args.length; i++){
          switch(args[i]){
@@ -33,6 +25,6 @@ public class OptionsParser {
             }
          }
       }
-      return movedirections;
+      return Arrays.copyOfRange(movedirections, 0, index);
    }
 }
