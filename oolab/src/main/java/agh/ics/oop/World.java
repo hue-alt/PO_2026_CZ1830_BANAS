@@ -1,11 +1,17 @@
 package agh.ics.oop;
+import agh.ics.oop.model.Animal;
 import agh.ics.oop.model.MapDirection;
 import agh.ics.oop.model.MoveDirection;
 import agh.ics.oop.model.Vector2d;
+
+import java.util.ArrayList;
+import java.util.List;
+
+
 public class World {
-    static void run(MoveDirection[] array){
-        for(int i = 0; i < array.length; i++){
-            String message = switch(array[i]){
+    static void run(ArrayList<MoveDirection>array){
+        for(int i = 0; i < array.size(); i++){
+            String message = switch(array.get(i)){
                 case FORWARD -> "Zwierzak idzie do przodu";
                 case BACKWARD -> "Zwierzak idzie do tylu";
                 case LEFT ->  "Zwierzak idzie w lewo";
@@ -15,7 +21,7 @@ public class World {
         }
     }
     static void main(String[] args) {
-        MoveDirection[] array = OptionsParser.dirParser(args);
+        ArrayList<MoveDirection> array = OptionsParser.dirParser(args);
         System.out.println("Start");
         run(array);
         System.out.println("Stop");
@@ -29,7 +35,7 @@ public class World {
 
 
         for(MapDirection dir : MapDirection.values()){
-            System.out.println(dir.toStr());
+            System.out.println(dir.toString());
         }
 
         for(MapDirection dir : MapDirection.values()){
@@ -43,6 +49,14 @@ public class World {
         for(MapDirection dir : MapDirection.values()){
             System.out.println(dir.toUnitVector());
         }
+
+        Animal test = new Animal();
+        System.out.println(test);
+
+        List<MoveDirection> directions = OptionsParser.dirParser(args);
+        List<Vector2d> positions = List.of(new Vector2d(2,2), new Vector2d(3,4));
+        Simulation simulation = new Simulation(positions, directions);
+        simulation.run();
     }
 }
 
