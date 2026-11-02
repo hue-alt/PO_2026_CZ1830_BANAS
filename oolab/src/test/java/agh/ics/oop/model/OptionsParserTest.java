@@ -21,7 +21,7 @@ public class OptionsParserTest {
 
     @Test
     public void invalidOnlyDirections() {
-        String[] input = {"a", "b", "c", "d"};
+        String[] input = {"a", "x", "c", "d"};
         MoveDirection[] output = OptionsParser.dirParser(input);
         MoveDirection[] correct = {};
         assertArrayEquals(correct, output);
