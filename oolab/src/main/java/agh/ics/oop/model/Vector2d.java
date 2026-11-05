@@ -38,17 +38,11 @@ public class Vector2d {
     }
 
     public Vector2d add(Vector2d other) {
-        int new_x = this.x + other.x;
-        int new_y = this.y + other.y;
-        Vector2d newvec = new Vector2d(new_x, new_y);
-        return newvec;
+        return new Vector2d(this.x + other.x, this.y + other.y);
     }
 
     public Vector2d subtract(Vector2d other) {
-        int newX = this.x - other.x;
-        int newY = this.y - other.y;
-        Vector2d newvec = new Vector2d(newX, newY);
-        return newvec;
+        return new Vector2d(this.x - other.x, this.y - other.y);
     }
 
     public Vector2d upperRight(Vector2d other){

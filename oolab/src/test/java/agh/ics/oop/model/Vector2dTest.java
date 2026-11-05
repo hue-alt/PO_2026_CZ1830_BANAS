@@ -34,7 +34,7 @@ public class Vector2dTest {
         Vector2d first = new Vector2d(2, 3);
         Vector2d second = new Vector2d(2, 3);
         Vector2d third = new Vector2d(2, 4);
-        assertTrue(first.equals(second));
+        assertEquals(first, second);
         assertFalse(first.equals(third));
         assertFalse(first.equals(null));
         assertFalse(first.equals("Incorrect type"));
