@@ -24,38 +24,41 @@ public class Animal {
 
     @Override
     public String toString() {
-        return coordinates + " " + direction;
+        return switch (direction) {
+            case NORTH -> "^";
+            case EAST -> ">";
+            case SOUTH -> "v";
+            case WEST -> "<";
+        };
     }
 
     public boolean isAt(Vector2d position) {
         return coordinates.equals(position);
     }
 
-    public boolean move(MoveDirection move) {
+    public boolean move(MoveDirection move, MoveValidator validator) {
         if (move == MoveDirection.RIGHT) {
             direction = direction.next();
-        }
-        if (move == MoveDirection.LEFT) {
+            return true;
+        } else if (move == MoveDirection.LEFT) {
             direction = direction.previous();
-        }
-        if (move == MoveDirection.FORWARD) {
+            return true;
+        } else if (move == MoveDirection.FORWARD) {
             Vector2d unit = direction.toUnitVector();
             Vector2d newVec = coordinates.add(unit);
-            if (newVec.follows(new Vector2d(0, 0)) && newVec.precedes(new Vector2d(4, 4))) {
-                coordinates = coordinates.add(unit);
+            if (validator.canMoveTo(newVec)) {
+                coordinates = newVec;
                 return true;
             }
-            return false;
-        }
-        if (move == MoveDirection.BACKWARD) {
+        } else if (move == MoveDirection.BACKWARD) {
             Vector2d unit = direction.toUnitVector();
             Vector2d newVec = coordinates.subtract(unit);
-            if (newVec.follows(new Vector2d(0, 0)) && newVec.precedes(new Vector2d(4, 4))) {
-                coordinates = coordinates.subtract(unit);
+            if (validator.canMoveTo(newVec)) {
+                coordinates = newVec;
                 return true;
             }
-            return false;
         }
         return false;
     }
+
 }

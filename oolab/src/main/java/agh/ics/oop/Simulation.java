@@ -3,22 +3,28 @@ package agh.ics.oop;
 import agh.ics.oop.model.Animal;
 import agh.ics.oop.model.MoveDirection;
 import agh.ics.oop.model.Vector2d;
+import agh.ics.oop.model.WorldMap;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Simulation {
-    private List<MoveDirection> moves = new ArrayList<MoveDirection>();
-    private List<Animal> animals = new ArrayList<Animal>();
+    private final WorldMap map;
+    private final List<MoveDirection> moves;
+    private final List<Animal> animals = new ArrayList<>();
 
     public List<Animal> getAnimals() {
         return animals;
     }
 
-    public Simulation(List<Vector2d> initialPositions, List<MoveDirection> moves) {
+    public Simulation(List<Vector2d> initialPositions, List<MoveDirection> moves, WorldMap map) {
+        this.map = map;
         this.moves = moves;
         for (Vector2d position : initialPositions) {
-            this.animals.add(new Animal(position));
+            Animal animal = new Animal(position);
+            if (this.map.place(animal)) {
+                this.animals.add(animal);
+            }
         }
     }
 
@@ -27,8 +33,8 @@ public class Simulation {
             MoveDirection currentMove = moves.get(i);
             int currentAnimal = i % animals.size();
             Animal animal = animals.get(currentAnimal);
-            animal.move(currentMove);
-            System.out.println("Zwierzę " + currentAnimal + " : " + animal);
+            map.move(animal, currentMove);
+            System.out.println(map);
         }
     }
 }
