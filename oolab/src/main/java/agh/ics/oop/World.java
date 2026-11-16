@@ -1,5 +1,6 @@
 package agh.ics.oop;
 import agh.ics.oop.model.Animal;
+import agh.ics.oop.model.GrassField;
 import agh.ics.oop.model.MapDirection;
 import agh.ics.oop.model.MoveDirection;
 import agh.ics.oop.model.RectangularMap;
@@ -60,6 +61,10 @@ public class World {
         WorldMap map = new RectangularMap(5, 5);
         Simulation simulation = new Simulation(positions, directions, map);
         simulation.run();
+
+        WorldMap grassField = new GrassField(10);
+        Simulation grassSimulation = new Simulation(positions, directions, grassField);
+        grassSimulation.run();
     }
 }
 

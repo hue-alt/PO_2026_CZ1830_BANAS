@@ -2,6 +2,8 @@ package agh.ics.oop.model;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.Collection;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class RectangularMapTest {
@@ -112,6 +114,22 @@ public class RectangularMapTest {
         assertEquals(MapDirection.EAST, animal.getDirection());
         assertTrue(map.isOccupied(new Vector2d(2, 2)));
         assertEquals(animal, map.objectAt(new Vector2d(2, 2)));
+    }
+
+    @Test
+    public void getElements() {
+        RectangularMap map = new RectangularMap(5, 5);
+        assertTrue(map.getElements().isEmpty());
+
+        Animal animal1 = new Animal(new Vector2d(1, 1));
+        Animal animal2 = new Animal(new Vector2d(3, 3));
+        map.place(animal1);
+        map.place(animal2);
+
+        Collection<WorldElement> elements = map.getElements();
+        assertEquals(2, elements.size());
+        assertTrue(elements.contains(animal1));
+        assertTrue(elements.contains(animal2));
     }
 }
 

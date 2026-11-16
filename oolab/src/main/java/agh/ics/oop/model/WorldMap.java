@@ -1,7 +1,6 @@
 package agh.ics.oop.model;
 
-import agh.ics.oop.model.MoveDirection;
-import agh.ics.oop.model.Vector2d;
+import java.util.Collection;
 
 /**
  * The interface responsible for interacting with the map of the world.
@@ -36,10 +35,17 @@ public interface WorldMap extends MoveValidator {
     boolean isOccupied(Vector2d position);
 
     /**
-     * Return an animal at a given position.
+     * Return an element at a given position.
      *
-     * @param position The position of the animal.
-     * @return animal or null if the position is not occupied.
+     * @param position The position of the element.
+     * @return element or null if the position is not occupied.
      */
-    Animal objectAt(Vector2d position);
+    WorldElement objectAt(Vector2d position);
+
+    /**
+     * Return a collection of all elements present on the map.
+     *
+     * @return Collection of world elements.
+     */
+    Collection<WorldElement> getElements();
 }
