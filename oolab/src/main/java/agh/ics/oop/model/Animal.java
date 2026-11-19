@@ -1,6 +1,6 @@
 package agh.ics.oop.model;
 
-public class Animal {
+public class Animal implements WorldElement {
     private MapDirection direction;
     private Vector2d coordinates;
 
@@ -23,6 +23,11 @@ public class Animal {
     }
 
     @Override
+    public Vector2d getPosition() {
+        return coordinates;
+    }
+
+    @Override
     public String toString() {
         return switch (direction) {
             case NORTH -> "^";
@@ -32,6 +37,7 @@ public class Animal {
         };
     }
 
+    @Override
     public boolean isAt(Vector2d position) {
         return coordinates.equals(position);
     }
