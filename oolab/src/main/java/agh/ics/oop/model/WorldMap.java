@@ -14,9 +14,9 @@ public interface WorldMap extends MoveValidator {
      * Place a new animal on the map.
      *
      * @param animal The animal to be placed on the map.
-     * @return True if the animal was placed. The rules for valid placement are the same as for movement.
+     * @throws IllegalArgumentException if the animal cannot be placed on its position.
      */
-    boolean place(Animal animal);
+    void place(Animal animal);
 
     /**
      * Moves an animal (if it is present on the map) according to specified direction.
@@ -48,4 +48,11 @@ public interface WorldMap extends MoveValidator {
      * @return Collection of world elements.
      */
     Collection<WorldElement> getElements();
+
+    /**
+     * Return current bounds of the map.
+     *
+     * @return Boundary representing lower-left and upper-right corners of the map.
+     */
+    Boundary getCurrentBounds();
 }
