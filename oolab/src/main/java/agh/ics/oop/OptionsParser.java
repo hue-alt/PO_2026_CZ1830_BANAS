@@ -6,7 +6,7 @@ import java.util.ArrayList;
 
 
 public class OptionsParser {
-   public static ArrayList<MoveDirection> dirParser(String[] args) {
+   public static ArrayList<MoveDirection> dirParser(String[] args) throws UnsupportedParameterException {
       ArrayList<MoveDirection> movedirections = new ArrayList<MoveDirection>(args.length);
       for(int i = 0; i < args.length; i++){
          switch(args[i]){
@@ -21,6 +21,9 @@ public class OptionsParser {
             }
             case "r" -> {
                movedirections.add(MoveDirection.RIGHT);
+            }
+            default -> {
+               throw new UnsupportedParameterException(args[i]);
             }
          }
       }

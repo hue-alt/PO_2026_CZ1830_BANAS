@@ -44,7 +44,7 @@ public class GrassFieldTest {
         Vector2d position = new Vector2d(2, 2);
         Animal animal = new Animal(position);
 
-        assertTrue(map.place(animal));
+        map.place(animal);
         assertFalse(map.canMoveTo(position));
     }
 
@@ -54,7 +54,7 @@ public class GrassFieldTest {
         Vector2d grassPosition = map.getElements().iterator().next().getPosition();
         Animal animal = new Animal(grassPosition);
 
-        assertTrue(map.place(animal));
+        map.place(animal);
         assertTrue(map.isOccupied(grassPosition));
         assertEquals(animal, map.objectAt(grassPosition));
     }
@@ -65,8 +65,13 @@ public class GrassFieldTest {
         Animal animal1 = new Animal(new Vector2d(2, 2));
         Animal animal2 = new Animal(new Vector2d(2, 2));
 
-        assertTrue(map.place(animal1));
-        assertFalse(map.place(animal2));
+        map.place(animal1);
+        try {
+            map.place(animal2);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getMessage().contains("(2,2)"));
+        }
     }
 
     @Test

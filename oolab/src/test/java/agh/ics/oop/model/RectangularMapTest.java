@@ -30,7 +30,7 @@ public class RectangularMapTest {
     public void placeAnimal() {
         RectangularMap map = new RectangularMap(5, 5);
         Animal animal = new Animal(new Vector2d(2, 2));
-        assertTrue(map.place(animal));
+        map.place(animal);
         assertTrue(map.isOccupied(new Vector2d(2, 2)));
         assertEquals(animal, map.objectAt(new Vector2d(2, 2)));
     }
@@ -40,15 +40,25 @@ public class RectangularMapTest {
         RectangularMap map = new RectangularMap(5, 5);
         Animal animal1 = new Animal(new Vector2d(2, 2));
         Animal animal2 = new Animal(new Vector2d(2, 2));
-        assertTrue(map.place(animal1));
-        assertFalse(map.place(animal2));
+        map.place(animal1);
+        try {
+            map.place(animal2);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getMessage().contains("(2,2)"));
+        }
     }
 
     @Test
     public void placeOutOfBounds() {
         RectangularMap map = new RectangularMap(5, 5);
         Animal animal = new Animal(new Vector2d(6, 6));
-        assertFalse(map.place(animal));
+        try {
+            map.place(animal);
+            fail("Expected IllegalArgumentException");
+        } catch (IllegalArgumentException e) {
+            assertTrue(e.getMessage().contains("(6,6)"));
+        }
     }
 
     @Test

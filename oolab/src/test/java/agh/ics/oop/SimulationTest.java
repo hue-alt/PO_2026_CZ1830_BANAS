@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class SimulationTest {
 
     @Test
-    public void animalOrientation() {
+    public void animalOrientation() throws UnsupportedParameterException {
         String[] input = { "r", "r", "l" };
         List<MoveDirection> moves = OptionsParser.dirParser(input);
         List<Vector2d> positions = List.of(new Vector2d(2, 2));
@@ -28,7 +28,7 @@ public class SimulationTest {
     }
 
     @Test
-    public void animalMovement() {
+    public void animalMovement() throws UnsupportedParameterException {
         String[] input = { "f", "b", "r", "l" };
         List<MoveDirection> moves = OptionsParser.dirParser(input);
         List<Vector2d> positions = List.of(new Vector2d(2, 2), new Vector2d(3, 4));
@@ -43,7 +43,7 @@ public class SimulationTest {
     }
 
     @Test
-    public void animalDoesNotLeaveMap() {
+    public void animalDoesNotLeaveMap() throws UnsupportedParameterException {
         String[] input = { "f", "f", "f", "r", "f", "f", "f" };
         List<MoveDirection> moves = OptionsParser.dirParser(input);
         List<Vector2d> positions = List.of(new Vector2d(4, 3));
@@ -56,7 +56,7 @@ public class SimulationTest {
     }
 
     @Test
-    public void animalMapLowerBounds() {
+    public void animalMapLowerBounds() throws UnsupportedParameterException {
         String[] input = { "b", "b", "l", "f", "f" };
         List<MoveDirection> moves = OptionsParser.dirParser(input);
         List<Vector2d> positions = List.of(new Vector2d(1, 1));
@@ -71,20 +71,16 @@ public class SimulationTest {
     @Test
     public void inputCheck() {
         String[] input = { "f", "x", "123", "f", "xyz", "r" };
-        List<MoveDirection> moves = OptionsParser.dirParser(input);
-        List<Vector2d> positions = List.of(new Vector2d(2, 2));
-        WorldMap map = new RectangularMap(5, 5);
-        Simulation simulation = new Simulation(positions, moves, map);
-        simulation.run();
-        Animal animal = simulation.getAnimals().get(0);
-        Vector2d correctPosition = new Vector2d(2, 4);
-        MapDirection correctDirection = MapDirection.EAST;
-        assertTrue(animal.isAt(correctPosition));
-        assertEquals(correctDirection, animal.getDirection());
+        try {
+            OptionsParser.dirParser(input);
+            fail("Expected UnsupportedParameterException");
+        } catch (UnsupportedParameterException e) {
+            assertEquals("Unsupported parameter: x", e.getMessage());
+        }
     }
 
     @Test
-    public void fullSimulation() {
+    public void fullSimulation() throws UnsupportedParameterException {
         String[] input = { "f", "b", "r", "l", "f", "f", "r", "r", "f", "f", "f", "f", "f", "f", "f", "f" };
         List<MoveDirection> moves = OptionsParser.dirParser(input);
         List<Vector2d> positions = List.of(new Vector2d(2, 2), new Vector2d(3, 4));
@@ -102,7 +98,7 @@ public class SimulationTest {
     }
 
     @Test
-    public void grassFieldSimulation() {
+    public void grassFieldSimulation() throws UnsupportedParameterException {
         String[] input = { "f", "b", "r", "l", "f", "f", "r", "r", "f", "f", "f", "f", "f", "f", "f", "f" };
         List<MoveDirection> moves = OptionsParser.dirParser(input);
         List<Vector2d> positions = List.of(new Vector2d(2, 2), new Vector2d(3, 4));

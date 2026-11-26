@@ -5,23 +5,40 @@ import agh.ics.oop.model.util.MapVisualizer;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public abstract class AbstractWorldMap implements WorldMap {
     protected final Map<Vector2d, Animal> animals = new HashMap<>();
-    protected final MapVisualizer visualizer;
+    private final MapVisualizer visualizer;
+    private final List<MapChangeListener> observers = new ArrayList<>();
 
     protected AbstractWorldMap() {
         this.visualizer = new MapVisualizer(this);
     }
 
-    @Override
-    public boolean place(Animal animal) {
-        if (canMoveTo(animal.getPosition())) {
-            animals.put(animal.getPosition(), animal);
-            return true;
+    public void addObserver(MapChangeListener observer) {
+        observers.add(observer);
+    }
+
+    public void removeObserver(MapChangeListener observer) {
+        observers.remove(observer);
+    }
+
+    protected void mapChanged(String message) {
+        for (MapChangeListener observer : observers) {
+            observer.mapChanged(this, message);
         }
-        return false;
+    }
+
+    @Override
+    public void place(Animal animal) {
+        Vector2d position = animal.getPosition();
+        if (!canMoveTo(position)) {
+            throw new IllegalArgumentException("Position " + position + " is not correct");
+        }
+        animals.put(position, animal);
+        mapChanged("Animal placed at " + position);
     }
 
     @Override
@@ -35,6 +52,7 @@ public abstract class AbstractWorldMap implements WorldMap {
         if (!oldPosition.equals(newPosition)) {
             animals.remove(oldPosition);
             animals.put(newPosition, animal);
+            mapChanged("Animal moved from " + oldPosition + " to " + newPosition);
         }
     }
 
@@ -56,6 +74,15 @@ public abstract class AbstractWorldMap implements WorldMap {
     @Override
     public Collection<WorldElement> getElements() {
         return new ArrayList<>(animals.values());
+    }
+
+    @Override
+    public abstract Boundary getCurrentBounds();
+
+    @Override
+    public String toString() {
+        Boundary bounds = getCurrentBounds();
+        return visualizer.draw(bounds.lowerLeft(), bounds.upperRight());
     }
 }
 

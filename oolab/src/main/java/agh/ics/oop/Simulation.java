@@ -22,8 +22,11 @@ public class Simulation {
         this.moves = moves;
         for (Vector2d position : initialPositions) {
             Animal animal = new Animal(position);
-            if (this.map.place(animal)) {
+            try {
+                this.map.place(animal);
                 this.animals.add(animal);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
             }
         }
     }
@@ -34,7 +37,6 @@ public class Simulation {
             int currentAnimal = i % animals.size();
             Animal animal = animals.get(currentAnimal);
             map.move(animal, currentMove);
-            System.out.println(map);
         }
     }
 }

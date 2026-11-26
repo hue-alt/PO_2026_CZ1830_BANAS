@@ -34,10 +34,10 @@ public class GrassField extends AbstractWorldMap {
     }
 
     @Override
-    public String toString() {
+    public Boundary getCurrentBounds() {
         Collection<WorldElement> elements = getElements();
         if (elements.isEmpty()) {
-            return visualizer.draw(new Vector2d(0, 0), new Vector2d(0, 0));
+            return new Boundary(new Vector2d(0, 0), new Vector2d(0, 0));
         }
 
         Vector2d lowerLeft = null;
@@ -52,7 +52,7 @@ public class GrassField extends AbstractWorldMap {
                 upperRight = upperRight.upperRight(position);
             }
         }
-        return visualizer.draw(lowerLeft, upperRight);
+        return new Boundary(lowerLeft, upperRight);
     }
 }
 
