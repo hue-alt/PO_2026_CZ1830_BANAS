@@ -61,18 +61,25 @@ public class World {
             List<MoveDirection> directions = OptionsParser.dirParser(args);
             List<Vector2d> positions = List.of(new Vector2d(2,2), new Vector2d(3,4));
             ConsoleMapDisplay display = new ConsoleMapDisplay();
+            List<Simulation> simulations = new ArrayList<>();
 
-            AbstractWorldMap map = new RectangularMap(5, 5);
-            map.addObserver(display);
-            Simulation simulation = new Simulation(positions, directions, map);
-            simulation.run();
+            for (int i = 0; i < 1000; i++) {
+                AbstractWorldMap map;
+                if (i % 2 == 0) {
+                    map = new RectangularMap(5, 5);
+                } else {
+                    map = new GrassField(10);
+                }
+                map.addObserver(display);
+                simulations.add(new Simulation(positions, directions, map));
+            }
 
-            AbstractWorldMap grassField = new GrassField(10);
-            grassField.addObserver(display);
-            Simulation grassSimulation = new Simulation(positions, directions, grassField);
-            grassSimulation.run();
+            SimulationEngine engine = new SimulationEngine(simulations);
+            engine.runAsyncInThreadPool();
+            engine.awaitSimulationsEnd();
         } catch (UnsupportedParameterException e) {
             System.out.println(e.getMessage());
         }
+        System.out.println("System finished working");
     }
 }

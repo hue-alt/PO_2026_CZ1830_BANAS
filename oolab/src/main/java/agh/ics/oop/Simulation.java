@@ -8,7 +8,7 @@ import agh.ics.oop.model.WorldMap;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Simulation {
+public class Simulation implements Runnable {
     private final WorldMap map;
     private final List<MoveDirection> moves;
     private final List<Animal> animals = new ArrayList<>();
@@ -31,6 +31,7 @@ public class Simulation {
         }
     }
 
+    @Override
     public void run() {
         for (int i = 0; i < moves.size(); i++) {
             MoveDirection currentMove = moves.get(i);
