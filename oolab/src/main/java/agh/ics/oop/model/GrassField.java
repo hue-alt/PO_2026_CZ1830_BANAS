@@ -5,11 +5,13 @@ import agh.ics.oop.model.util.RandomPositionGenerator;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.UUID;
 
 public class GrassField extends AbstractWorldMap {
     private final Map<Vector2d, Grass> grasses = new HashMap<>();
 
     public GrassField(int grassCount) {
+        super(UUID.randomUUID());
         int maxBound = (int) Math.sqrt(grassCount * 10);
         RandomPositionGenerator randomPositionGenerator = new RandomPositionGenerator(maxBound, maxBound, grassCount);
         for (Vector2d grassPosition : randomPositionGenerator) {

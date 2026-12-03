@@ -7,14 +7,22 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 public abstract class AbstractWorldMap implements WorldMap {
     protected final Map<Vector2d, Animal> animals = new HashMap<>();
     private final MapVisualizer visualizer;
     private final List<MapChangeListener> observers = new ArrayList<>();
+    private final UUID id;
 
-    protected AbstractWorldMap() {
+    protected AbstractWorldMap(UUID id) {
         this.visualizer = new MapVisualizer(this);
+        this.id = id;
+    }
+
+    @Override
+    public UUID getId() {
+        return id;
     }
 
     public void addObserver(MapChangeListener observer) {

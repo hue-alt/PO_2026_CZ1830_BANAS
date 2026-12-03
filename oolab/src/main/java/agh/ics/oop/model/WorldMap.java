@@ -1,6 +1,7 @@
 package agh.ics.oop.model;
 
 import java.util.Collection;
+import java.util.UUID;
 
 /**
  * The interface responsible for interacting with the map of the world.
@@ -55,4 +56,11 @@ public interface WorldMap extends MoveValidator {
      * @return Boundary representing lower-left and upper-right corners of the map.
      */
     Boundary getCurrentBounds();
+
+    /**
+     * Return unique identifier of the map.
+     *
+     * @return Unique map ID.
+     */
+    UUID getId();
 }
