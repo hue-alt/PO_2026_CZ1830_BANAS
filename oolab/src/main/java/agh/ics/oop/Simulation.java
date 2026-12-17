@@ -38,6 +38,12 @@ public class Simulation implements Runnable {
             int currentAnimal = i % animals.size();
             Animal animal = animals.get(currentAnimal);
             map.move(animal, currentMove);
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
         }
     }
 }
